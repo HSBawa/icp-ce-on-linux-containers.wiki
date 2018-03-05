@@ -1,0 +1,18 @@
+Following is some helpful information and steps for getting started with Linux Containers (LXD):
+- [Linux Containers tutorial by Stéphane Graber](https://stgraber.org/2016/03/15/lxd-2-0-installing-and-configuring-lxd-212/). 
+- Install latest Linux Container (LXD) on Ubuntu 16.04/17.10 (change 'xenial' to 'artful' for 17.10):
+   - `sudo apt install -t xenial-backports lxd lxd-client` 
+     - To run Docker inside LXD, nesting need to be enabled (Use this only if you intend to create a container outside provided IaC script). 
+       - `lxc launch ubuntu:16.04 testimage-for-docker -c security.nesting=true`
+       - [Example with command lines as console screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/docker-on-lxd-example.png)
+- Initialize LXD 
+  - Run 'sudo lxd init' 
+    - Select 'btrfs' driver 
+    - Provide minimum of 40 GB storage
+    - Name storage as 'default'
+    - Continue to create network bridge (lxdbr0) with ipv4 (none for ipv6), if you are running init for first time. 
+       - Must allow internet access. 
+  - Run 'lxc profile|network|storage  list' commands to check/validate profile, network or storage created. Use lxc help for additional commands.
+  - Running init for 1st time will also create 'default' profile. 
+- Create LXD Cluster and Install ICP
+  - Once LXD is initialized correctly(pre-requisite), follow documentation [Step 1](https://github.com/HSBawa/icp-ce-on-linux-containers/wiki/1.0-Create-Base-Linux-Container-Image-For-IBM-Cloud-Private-with-Hashicorp-Packer) and [Step 2](https://github.com/HSBawa/icp-ce-on-linux-containers/wiki/2.0-Create-LXD-Cluster-and-ICP-install-with-Terraform).
