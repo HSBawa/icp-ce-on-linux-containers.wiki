@@ -2,9 +2,6 @@ Following is some helpful information and steps for getting started with Linux C
 - [Linux Containers tutorial by Stéphane Graber](https://stgraber.org/2016/03/15/lxd-2-0-installing-and-configuring-lxd-212/). 
 - Install latest Linux Container (LXD) on Ubuntu 16.04/17.10 (change 'xenial' to 'artful' for 17.10):
    - `sudo apt install -t xenial-backports lxd lxd-client` 
-     - To run Docker inside LXD, nesting need to be enabled (Use this only if you intend to create a container outside provided IaC script). 
-       - `lxc launch ubuntu:16.04 testimage-for-docker -c security.nesting=true`
-       - [Docker on LXD example with command lines, as console screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/2.1.0.1/docker-on-lxd-example.png)
 - Initialize LXD 
   - Run 'sudo lxd init' 
     - Select 'btrfs' driver 
