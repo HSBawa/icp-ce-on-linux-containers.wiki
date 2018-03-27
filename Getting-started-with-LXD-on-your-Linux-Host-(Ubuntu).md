@@ -4,7 +4,7 @@ Following is some helpful information and steps for getting started with Linux C
    - `sudo apt install -t xenial-backports lxd lxd-client` 
      - To run Docker inside LXD, nesting need to be enabled (Use this only if you intend to create a container outside provided IaC script). 
        - `lxc launch ubuntu:16.04 testimage-for-docker -c security.nesting=true`
-       - [Docker on LXD example with command lines, as console screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/docker-on-lxd-example.png)
+       - [Docker on LXD example with command lines, as console screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/2.1.0.1/docker-on-lxd-example.png)
 - Initialize LXD 
   - Run 'sudo lxd init' 
     - Select 'btrfs' driver 
