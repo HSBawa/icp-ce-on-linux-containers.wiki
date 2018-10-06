@@ -1,15 +1,20 @@
 Following is some helpful information and steps for getting started with Linux Containers (LXD):
 - [Linux Containers tutorial by Stéphane Graber](https://stgraber.org/2016/03/15/lxd-2-0-installing-and-configuring-lxd-212/). 
-- Install latest Linux Container (LXD) on Ubuntu 16.04/17.10 (change 'xenial' to 'artful' for 17.10):
+- Install latest Linux Container (LXD) on Ubuntu 16.04/18.04:
    - `sudo apt install -t xenial-backports lxd lxd-client` 
-- Initialize LXD 
-  - Run 'sudo lxd init' 
-    - Select 'btrfs' driver 
-    - Provide minimum of 40 GB storage
-    - Name storage as 'default'
-    - Continue to create network bridge (lxdbr0) with ipv4 (none for ipv6), if you are running init for first time. 
-       - Must allow internet access. 
-  - Run 'lxc profile|network|storage  list' commands to check/validate profile, network or storage created. Use lxc help for additional commands.
-  - Running init for 1st time will also create 'default' profile. 
+- Initialize LXD
+  - Option 1 (w/o preseed option):
+    - Run 'sudo lxd init' 
+      - Select 'lvm' driver (requires LVM thin)
+      - Recommended 30GB x n nodes (90GB for 3 nodes)
+      - Pool name: 'default' (must match pool name in terraform.tfvars)
+      - Continue to create network bridge (lxdbr0) with ipv4 (none for ipv6), if you are running init for first time. 
+        - Must allow internet access. 
+  - Option 2 (w/ preseed option):
+    - cd < git-folder >/icp-ce-on-linux-containers
+    - Review [lxd-init-preseed-lvm-default.yaml](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/util-scripts/lxd-setup/init-pre-seed/lxd-init-preseed-lvm-default.yaml) and update configuration as needed. 
+    - Run 'sudo cat [./util-scripts/lxd-setup/init-pre-seed/lxd-init-preseed-lvm-default.yaml](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/util-scripts/lxd-setup/init-pre-seed/lxd-init-preseed-lvm-default.yaml) | lxd init --preseed' 
+- Run 'lxc profile|network|storage  list' commands to check/validate profile, network or storage created. Use lxc help for additional commands. 
+  - [Example screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/3.1.0/console/lxc-commands-example.jpg)
 - Create LXD Cluster and Install ICP
   - Once LXD is initialized correctly(pre-requisite), follow documentation [Step 1](https://github.com/HSBawa/icp-ce-on-linux-containers/wiki/1.0-Create-Base-Linux-Container-Image-For-IBM-Cloud-Private-with-Hashicorp-Packer) and [Step 2](https://github.com/HSBawa/icp-ce-on-linux-containers/wiki/2.0-Create-LXD-Cluster-and-ICP-install-with-Terraform).
