@@ -3,10 +3,10 @@ Following is some helpful information and steps for getting started with Linux C
 - Install latest Linux Container (LXD) on Ubuntu 16.04/18.04:
    - `sudo apt install -t xenial-backports lxd lxd-client` 
 - Initialize LXD
+  - Select 'lvm' driver (requires LVM thin)
+     - apt-get install -y thin-provisioning-tools
   - Option 1 (w/o preseed option):
     - Run 'sudo lxd init' 
-      - Select 'lvm' driver (requires LVM thin)
-        - apt-get install -y thin-provisioning-tools
       - Recommended 30GB x n nodes (90GB for 3 nodes)
       - Pool name: 'default' (must match pool name in terraform.tfvars)
       - Continue to create network bridge (lxdbr0) with ipv4 (none for ipv6), if you are running init for first time. 
