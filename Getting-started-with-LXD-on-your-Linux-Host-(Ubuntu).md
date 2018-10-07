@@ -15,6 +15,11 @@ Following is some helpful information and steps for getting started with Linux C
     - Review [lxd-init-preseed-lvm-default.yaml](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/util-scripts/lxd-setup/init-pre-seed/lxd-init-preseed-lvm-default.yaml) and update configuration as needed. 
     - Run 'sudo cat [./util-scripts/lxd-setup/init-pre-seed/lxd-init-preseed-lvm-default.yaml](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/util-scripts/lxd-setup/init-pre-seed/lxd-init-preseed-lvm-default.yaml) | lxd init --preseed' 
 - Run 'lxc profile|network|storage  list' commands to check/validate profile, network or storage created. Use lxc help for additional commands. 
-  - [Example screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/3.1.0/console/lxc-commands-example.jpg)
+  - lxc storage list
+    - must show storage name based on seed file select. (ex: default or icp or demo) [screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/3.1.0/console/lxc-commands-example.jpg)
+  - lxc network list 
+    - must show network name (lxdbr0 or icpbr0 or demobr0) [screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/3.1.0/console/lxc-commands-example.jpg)
+  - lxc profile list 
+    - must show profile name (default or icp or demo) [screenshot](https://github.com/HSBawa/icp-ce-on-linux-containers/blob/master/docs/screenshots/3.1.0/console/lxc-commands-example.jpg)
 - Create LXD Cluster and Install ICP
   - Once LXD is initialized correctly(pre-requisite), follow documentation [Step 1](https://github.com/HSBawa/icp-ce-on-linux-containers/wiki/1.0-Create-Base-Linux-Container-Image-For-IBM-Cloud-Private-with-Hashicorp-Packer) and [Step 2](https://github.com/HSBawa/icp-ce-on-linux-containers/wiki/2.0-Create-LXD-Cluster-and-ICP-install-with-Terraform).
